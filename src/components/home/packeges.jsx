@@ -6,7 +6,7 @@ import { useState } from "react";
 import { FiArrowUpRight, FiX } from "react-icons/fi";
 
 const PACKAGE_IMAGE =
-  "https://checkpoint-media.b-cdn.net/the-checkpoint/others/1.webp";
+  "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/6.webp";
 export default function Packages() {
   const [showPackage, setShowPackage] = useState(false);
 

@@ -57,16 +57,16 @@ export const gallerySections = [
 
 const resturant = {
   images: [
-    "https://checkpoint-media.b-cdn.net/the-checkpoint/resturants/1.webp",
-    "https://checkpoint-media.b-cdn.net/the-checkpoint/resturants/2.webp",
+    "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/5.webp",
+    "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/4.webp",
   ],
 };
 
 const gaming = {
   images: [
-    "https://checkpoint-media.b-cdn.net/the-checkpoint/gaming/1.webp",
-    "https://checkpoint-media.b-cdn.net/the-checkpoint/gaming/2.webp",
-    "https://checkpoint-media.b-cdn.net/the-checkpoint/gaming/5.webp",
+    "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/3.webp",
+    "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/1.webp",
+    "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/2.webp",
   ],
 };
 
