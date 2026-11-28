@@ -10,6 +10,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "checkpoint-media.b-cdn.net",
       },
+        {
+        protocol: "https",
+        hostname: "pub-5dfa651d68b64572be902bcfec67bb62.r2.dev",
+      },
     ],
   },
 };
