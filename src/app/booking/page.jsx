@@ -37,7 +37,7 @@ const FACILITY_UI = [
     title: "Gym",
     label: "FITNESS",
     image:
-      "https://checkpoint-media.b-cdn.net/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/2.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/2.webp",
   },
   {
     key: "pool",
@@ -45,7 +45,7 @@ const FACILITY_UI = [
     title: "Swimming Pool",
     label: "SWIMMING",
     image:
-      "https://checkpoint-media.b-cdn.net/Checkpoint-Pictures-Optimized/swimming-pool/1.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/swimming-pool/1.webp",
   },
   {
     key: "steam",
@@ -53,7 +53,7 @@ const FACILITY_UI = [
     title: "Steam Bath",
     label: "PRIVATE SESSION",
     image:
-      "https://checkpoint-media.b-cdn.net/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/1.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/1.webp",
   },
   {
     key: "playground",
@@ -61,7 +61,7 @@ const FACILITY_UI = [
     title: "Playground",
     label: "SPORTS",
     image:
-      "https://checkpoint-media.b-cdn.net/Checkpoint-Pictures-Optimized/playground/1.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/playground/1.webp",
   },
   {
     key: "movie",
@@ -69,7 +69,7 @@ const FACILITY_UI = [
     title: "Private Cinema",
     label: "PRIVATE VIEWING",
     image:
-      "https://checkpoint-media.b-cdn.net/Checkpoint-Pictures-Optimized/Movie-Theater/1.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/Movie-Theater/1.webp",
   },
 ];
 
