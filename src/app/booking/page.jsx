@@ -53,7 +53,7 @@ const FACILITY_UI = [
     title: "Steam Bath",
     label: "PRIVATE SESSION",
     image:
-      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/1.webp",
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/gym%20%26%20steam%20Bath/5.webp",
   },
   {
     key: "playground",
