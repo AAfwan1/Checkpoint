@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -380,6 +381,12 @@ export default function BookingPage() {
     phone: "",
   });
 
+  const [fieldErrors, setFieldErrors] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
+
   const [cart, setCart] = useState([]);
   const [apiFacilities, setApiFacilities] = useState([]);
   const [availabilitySlots, setAvailabilitySlots] = useState([]);
@@ -412,6 +419,10 @@ export default function BookingPage() {
   const quantityRef = useRef(null);
   const membershipRulesRef = useRef(null);
   const customerDetailsRef = useRef(null);
+
+  const nameInputRef = useRef(null);
+  const emailInputRef = useRef(null);
+  const phoneInputRef = useRef(null);
 
   /* LOAD FACILITIES */
 
@@ -831,6 +842,7 @@ export default function BookingPage() {
     setAvailabilitySlots([]);
     setAvailabilityError("");
     setSubmitError("");
+    setFieldErrors({ name: "", email: "", phone: "" });
 
     scrollToSection(serviceRef);
   }
@@ -966,6 +978,63 @@ export default function BookingPage() {
     );
   }
 
+  /* CUSTOMER VALIDATION */
+
+  function validateCustomerDetails() {
+    const errors = {
+      name: "",
+      email: "",
+      phone: "",
+    };
+
+    const name = customer.name.trim();
+    const email = customer.email.trim();
+    const phone = customer.phone.trim();
+
+    if (!name) {
+      errors.name = "Please enter your full name.";
+    }
+
+    if (!email) {
+      errors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (!phone) {
+      errors.phone = "Please enter your phone number.";
+    }
+
+    setFieldErrors(errors);
+
+    const firstError = Object.keys(errors).find(
+      (key) => errors[key]
+    );
+
+    if (!firstError) return true;
+
+    const inputRefs = {
+      name: nameInputRef,
+      email: emailInputRef,
+      phone: phoneInputRef,
+    };
+
+    setCartOpen(false);
+
+    window.setTimeout(() => {
+      const input = inputRefs[firstError]?.current;
+
+      input?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+
+      input?.focus({ preventScroll: true });
+    }, 350);
+
+    return false;
+  }
+
   /* ADD TO BOOKING */
 
   function addToBooking() {
@@ -1046,16 +1115,11 @@ export default function BookingPage() {
 
     if (submitting) return;
 
+    if (!validateCustomerDetails()) return;
+
     const name = customer.name.trim();
     const email = customer.email.trim();
     const phone = customer.phone.trim();
-
-    if (!name || !email || !phone) {
-      setSubmitError(
-        "Please complete your name, email and phone number before payment."
-      );
-      return;
-    }
 
     setSubmitError("");
     setSubmitting(true);
@@ -1207,7 +1271,7 @@ export default function BookingPage() {
         </div>
       </section>
 
-      <section className="px-4 pb-24 sm:px-6">
+      <section className="px-4 pb-28 sm:px-6 lg:pb-24">
         <div className="mx-auto max-w-7xl">
           {facilityError && (
             <div
@@ -1840,6 +1904,8 @@ export default function BookingPage() {
 
                 <div className="grid gap-3 md:grid-cols-3">
                   <CustomerInput
+                    inputRef={nameInputRef}
+                    error={fieldErrors.name}
                     icon={<FiUser size={16} />}
                     label="Name"
                     value={customer.name}
@@ -1852,9 +1918,17 @@ export default function BookingPage() {
                         name: value,
                       }))
                     }
+                    onClearError={() =>
+                      setFieldErrors((current) => ({
+                        ...current,
+                        name: "",
+                      }))
+                    }
                   />
 
                   <CustomerInput
+                    inputRef={emailInputRef}
+                    error={fieldErrors.email}
                     icon={<FiMail size={16} />}
                     label="Email"
                     value={customer.email}
@@ -1867,9 +1941,17 @@ export default function BookingPage() {
                         email: value,
                       }))
                     }
+                    onClearError={() =>
+                      setFieldErrors((current) => ({
+                        ...current,
+                        email: "",
+                      }))
+                    }
                   />
 
                   <CustomerInput
+                    inputRef={phoneInputRef}
+                    error={fieldErrors.phone}
                     icon={<FiPhone size={16} />}
                     label="Phone"
                     value={customer.phone}
@@ -1880,6 +1962,12 @@ export default function BookingPage() {
                       setCustomer((current) => ({
                         ...current,
                         phone: value,
+                      }))
+                    }
+                    onClearError={() =>
+                      setFieldErrors((current) => ({
+                        ...current,
+                        phone: "",
                       }))
                     }
                   />
@@ -1905,15 +1993,16 @@ export default function BookingPage() {
                             ? "Membership quantity"
                             : "Number of people"}
                       </h2>
-                      <p className="mt-2 text-sm text-white/40">
-                        {isMovie
-                          ? "Choose the number of seats you need."
-                          : isMembership
-                            ? "Membership is booked for one member at a time."
-                            : isDayPass
-                              ? "Choose how many day passes you need for the selected date."
+
+                      {!isDayPass && (
+                        <p className="mt-2 text-sm text-white/40">
+                          {isMovie
+                            ? "Choose the number of seats you need."
+                            : isMembership
+                              ? "Membership is booked for one member at a time."
                               : "Choose how many people will use this service."}
-                      </p>
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-3">
@@ -1949,16 +2038,9 @@ export default function BookingPage() {
                     </div>
                   </div>
 
-                  {maximumQuantity !== null && (
+                  {maximumQuantity !== null && !isDayPass && (
                     <p className="mt-4 text-xs text-white/30">
                       Maximum per order: {maximumQuantity}
-                    </p>
-                  )}
-
-                  {isDayPass && (
-                    <p className="mt-3 text-xs leading-5 text-white/35">
-                      Day passes do not require a time slot. Bookings for
-                      this date are not limited by time-slot capacity.
                     </p>
                   )}
 
@@ -1998,7 +2080,7 @@ export default function BookingPage() {
                       type="button"
                       onClick={addToBooking}
                       disabled={!canAdd}
-                      className="flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="hidden h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40 sm:flex"
                     >
                       Add to booking
                       <FiPlus size={16} />
@@ -2045,28 +2127,33 @@ export default function BookingPage() {
         </div>
       </section>
 
-      {/* MOBILE CART BUTTON */}
+      {/* MOBILE STICKY BOOKING BAR */}
 
-      <button
-        type="button"
-        onClick={() => setCartOpen(true)}
-        aria-label={`Open booking cart, ${cartCount} items, total ${formatPrice(cartTotal)}`}
-        className="fixed bottom-5 left-4 right-4 z-40 flex h-14 items-center justify-between rounded-2xl border border-blue-400/20 bg-[#07101c]/95 px-5 shadow-2xl backdrop-blur-xl lg:hidden"
-      >
-        <span className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#030712]/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex max-w-xl items-center gap-3">
+          <button
+            type="button"
+            onClick={addToBooking}
+            disabled={!canAdd}
+            className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiPlus size={17} />
+            Add to booking
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCartOpen(true)}
+            aria-label={`Open booking cart, ${cartCount} items, total ${formatPrice(cartTotal)}`}
+            className="flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#07101c] px-4 text-sm font-semibold transition hover:border-blue-500/40"
+          >
             <FiShoppingBag size={17} />
-          </span>
-          <span className="text-sm font-medium">
-            {cartCount} {cartCount === 1 ? "item" : "items"}
-          </span>
-        </span>
-
-        <span className="flex items-center gap-2 text-sm font-semibold">
-          {formatPrice(cartTotal)}
-          <FiArrowRight size={16} />
-        </span>
-      </button>
+            <span>{cartCount}</span>
+            <span className="text-white/30">·</span>
+            <span>{formatPrice(cartTotal)}</span>
+          </button>
+        </div>
+      </div>
 
       {/* MOBILE CART */}
 
@@ -2084,7 +2171,7 @@ export default function BookingPage() {
             className="absolute inset-0 bg-black/70"
           />
 
-          <div className="absolute bottom-0 left-0 right-0 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-white/10 bg-[#07101c] p-5">
+          <div className="absolute bottom-0 left-0 right-0 max-h-[85vh] overflow-y-auto rounded-t-3xl border border-white/10 bg-[#07101c] p-5 pb-[max(20px,env(safe-area-inset-bottom))]">
             <div className="mb-5 flex items-center justify-between">
               <div>
                 <p className="text-xs uppercase tracking-wider text-blue-400">
@@ -2131,6 +2218,9 @@ function CustomerInput({
   type,
   autoComplete,
   onChange,
+  inputRef,
+  error,
+  onClearError,
 }) {
   const inputId = useMemo(
     () => `customer-${label.toLowerCase().replace(/\s+/g, "-")}`,
@@ -2152,15 +2242,33 @@ function CustomerInput({
         </span>
 
         <input
+          ref={inputRef}
           id={inputId}
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => {
+            onChange(event.target.value);
+            onClearError?.();
+          }}
           placeholder={placeholder}
           type={type}
           autoComplete={autoComplete}
-          className="h-14 w-full rounded-2xl border border-white/10 bg-[#030712] pl-11 pr-4 text-sm text-white outline-none placeholder:text-white/20 transition focus:border-blue-500/60"
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${inputId}-error` : undefined}
+          className={`h-14 w-full rounded-2xl border bg-[#030712] pl-11 pr-4 text-sm text-white outline-none placeholder:text-white/20 transition focus:border-blue-500/60 ${
+            error ? "border-red-500/70" : "border-white/10"
+          }`}
         />
       </div>
+
+      {error && (
+        <p
+          id={`${inputId}-error`}
+          role="alert"
+          className="mt-2 text-xs text-red-400"
+        >
+          {error}
+        </p>
+      )}
     </div>
   );
 }
