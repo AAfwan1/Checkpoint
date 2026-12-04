@@ -13,10 +13,12 @@ import {
   FiCoffee,
   FiMapPin,
   FiGrid,
+  FiTv,
 } from "react-icons/fi";
 
 const links = [
   { name: "Booking", href: "/booking", icon: FiCalendar },
+  { name: "Movies", href: "/movie", icon: FiTv },
   { name: "Gaming", href: "/#gaming", icon: FiMonitor },
   { name: "Fitness", href: "/#packages", icon: FiActivity },
   { name: "Restaurant", href: "/#restaurant", icon: FiCoffee },
