@@ -1,4 +1,4 @@
-import MovieCatalog from "../../components/movies/MovieCatalog";
+import MovieCatalog from "@/components/Movies/MovieCatalog";
 
 export const metadata = {
   title: "Movies & Showtimes | The Checkpoint Dhaka",
