@@ -3,6 +3,7 @@ import Features from "@/components/home/packeges";
 import Gaming from "@/components/home/Gaming";
 import Resturant from "@/components/home/Resturant";
 import Gallery from "@/components/home/gallery";
+import FeaturedMovieHero from "@/components/Movies/FeaturedMovieHero";
 
 /* =========================================================
    HOMEPAGE SEO
@@ -130,6 +131,7 @@ export const metadata = {
 export default function Home() {
   return (
     <main>
+      <FeaturedMovieHero/>
       <Gaming />
       <Features />
       <Resturant />

@@ -72,6 +72,14 @@ const FACILITY_UI = [
     image:
       "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/Movie-Theater/1.webp",
   },
+  {
+    key: "movie-page",
+    names: [],
+    title: "Movie Screenings",
+    label: "MOVIES",
+    image:
+      "https://pub-5dfa651d68b64572be902bcfec67bb62.r2.dev/Checkpoint-Pictures-Optimized/Movie-Theater/6.webp",
+  },
 ];
 
 const OPEN_TIME = "11:00";
@@ -1296,59 +1304,83 @@ export default function BookingPage() {
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                  {FACILITY_UI.map((item) => {
-                    const active = selectedFacility === item.key;
-                    const isPrivateCinema = item.key === "movie";
 
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => handleFacilityChange(item.key)}
-                        aria-pressed={active}
-                        className={`group relative min-h-[160px] w-full overflow-hidden rounded-2xl border text-left transition sm:min-h-[180px] ${
-                          isPrivateCinema
-                            ? "col-span-2 mx-auto w-[calc(50%-0.25rem)] sm:w-[calc(50%-0.375rem)]"
-                            : ""
-                        } ${
-                          active
-                            ? "border-blue-500/60"
-                            : "border-white/10 hover:border-white/20"
-                        }`}
-                      >
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          loading="lazy"
-                          decoding="async"
-                          fetchPriority="low"
-                          className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-85"
-                        />
+<div className="grid grid-cols-2 gap-2 sm:gap-3">
+  {FACILITY_UI.map((item) => {
+    const active = selectedFacility === item.key;
+    const isMoviePage = item.key === "movie-page";
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/70 to-transparent" />
+    const card = (
+      <>
+        <img
+          src={item.image}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-85"
+        />
 
-                        <div className="relative flex min-h-[160px] flex-col justify-end p-3 sm:min-h-[180px] sm:p-5">
-                          <div className="mb-3 flex items-center justify-end">
-                            {active && (
-                              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500">
-                                <FiCheck size={14} />
-                              </span>
-                            )}
-                          </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/70 to-transparent" />
 
-                          <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-blue-300 sm:text-[10px] sm:tracking-[0.2em]">
-                            {item.label}
-                          </p>
+        <div className="relative flex min-h-[160px] flex-col justify-end p-3 sm:min-h-[180px] sm:p-5">
+          <div className="mb-3 flex items-center justify-end">
+            {active && (
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-500">
+                <FiCheck size={14} />
+              </span>
+            )}
 
-                          <h3 className="mt-1 text-base font-semibold sm:text-xl">
-                            {item.title}
-                          </h3>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+            {isMoviePage && (
+              <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/10 transition group-hover:bg-blue-500">
+                <FiArrowRight size={14} />
+              </span>
+            )}
+          </div>
+
+          <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-blue-300 sm:text-[10px] sm:tracking-[0.2em]">
+            {item.label}
+          </p>
+
+          <h3 className="mt-1 text-base font-semibold sm:text-xl">
+            {item.title}
+          </h3>
+        </div>
+      </>
+    );
+
+    const className = `group relative min-h-[160px] w-full overflow-hidden rounded-2xl border text-left transition sm:min-h-[180px] ${
+      active
+        ? "border-blue-500/60"
+        : "border-white/10 hover:border-white/20"
+    }`;
+
+    if (isMoviePage) {
+      return (
+        <Link
+          key={item.key}
+          href="/movie"
+          className={className}
+          aria-label="Explore movies"
+        >
+          {card}
+        </Link>
+      );
+    }
+
+    return (
+      <button
+        key={item.key}
+        type="button"
+        onClick={() => handleFacilityChange(item.key)}
+        aria-pressed={active}
+        className={className}
+      >
+        {card}
+      </button>
+    );
+  })}
+</div>
+
               </div>
 
               {/* SERVICES */}

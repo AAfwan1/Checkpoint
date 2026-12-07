@@ -52,6 +52,7 @@ const FACILITY_UI = {
     color: "text-pink-400",
     bg: "bg-pink-500/10",
   },
+  
 };
 
 const SLOT_DURATIONS = [15, 30, 60, 90, 120, 180];

@@ -151,7 +151,7 @@ export default function MovieCatalog() {
                 <div className="mt-9 flex flex-wrap items-center gap-4">
                   {bookingUrl ? (
                     <BookingLink
-                      href={bookingUrl}
+                      href={"https://checkpoint.tickify.live/"}
                       className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-500"
                     >
                       <FiShoppingBag size={17} />
@@ -326,18 +326,7 @@ export default function MovieCatalog() {
         )}
       </section>
 
-      {/* Bottom CTA */}
-      <section className="rounded-3xl border border-blue-500/20 bg-gradient-to-r from-blue-950/60 to-[#07101D] px-6 py-10 text-center sm:px-10">
-        <FiCalendar className="mx-auto text-3xl text-blue-400" />
 
-        <h2 className="mt-4 text-2xl font-bold text-white">
-          Your Next Movie Night Starts Here
-        </h2>
-
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-slate-400">
-          Explore the latest screenings and book your cinema experience at The Checkpoint.
-        </p>
-      </section>
     </div>
   );
 }
